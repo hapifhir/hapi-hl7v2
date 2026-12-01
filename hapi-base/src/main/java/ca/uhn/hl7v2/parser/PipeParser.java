@@ -1083,7 +1083,8 @@ public class PipeParser extends Parser {
 		if (fields.length >= 2 && fields[1] != null && (fields[1].length() == 4 || fields[1].length() == 5)) {
 			compSep = String.valueOf(fields[1].charAt(0)); // get component separator as 1st encoding char
 		} else {
-			throw new HL7Exception("Invalid or incomplete encoding characters - MSH-2 is " + fields[1], ErrorCode.REQUIRED_FIELD_MISSING);
+			String encodingChars = fields.length >= 2 ? fields[1] : null;
+			throw new HL7Exception("Invalid or incomplete encoding characters - MSH-2 is " + encodingChars, ErrorCode.REQUIRED_FIELD_MISSING);
 		}
 
 		String version;

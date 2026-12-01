@@ -826,6 +826,28 @@ public class NewPipeParserTest {
         assertEquals("2.2", parser.getVersion(message));
     }
 
+    /**
+     * An MSH segment with a field separator but no MSH-2 must fail with the declared
+     * HL7Exception, not an ArrayIndexOutOfBoundsException.
+     */
+    @Test
+    public void testGetVersionMissingEncodingCharacters() {
+        String[] messages = {
+                "MSH|",
+                "MSH|\r",
+                "MSH|\r\u0001\u0000\u0000|ÿÿÿÿÿÿÿ"
+        };
+        for (String message : messages) {
+            try {
+                parser.getVersion(message);
+                fail("Expected HL7Exception for message: " + message);
+            } catch (HL7Exception e) {
+                assertEquals(ErrorCode.REQUIRED_FIELD_MISSING.getCode(), e.getErrorCode());
+                assertTrue(e.getMessage(), e.getMessage().startsWith("Invalid or incomplete encoding characters - MSH-2 is "));
+            }
+        }
+    }
+
     @Test
     public void testGetAckID() {
         String message = "MSH|foo|foo";
