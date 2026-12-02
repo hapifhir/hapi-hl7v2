@@ -5,6 +5,13 @@
 		<title>HAPI</title>
 	</properties>
 	<body>
+		<release version="2.6.1" date="2026-12-02">
+			<action type="fix" dev="Yaling Pei">
+				PipeParser.getVersion(String) threw an ArrayIndexOutOfBoundsException when the MSH
+				segment had a field separator but no encoding characters (MSH-2), for example "MSH|".
+				It now throws an HL7Exception with error code REQUIRED_FIELD_MISSING, as documented.
+			</action>
+		</release>
 		<release version="2.6.0" date="2025-02-04">
 			<action type="fix" dev="Ken Stevens">
 				It is now possible to explicitly specify a socket connect timeout on newly created client
