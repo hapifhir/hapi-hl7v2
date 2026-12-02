@@ -835,7 +835,7 @@ public class NewPipeParserTest {
         String[] messages = {
                 "MSH|",
                 "MSH|\r",
-                "MSH|\r\u0001\u0000\u0000|ÿÿÿÿÿÿÿ"
+                "MSH|\r\u0001\u0000\u0000|\u00FF\u00FF\u00FF\u00FF\u00FF\u00FF\u00FF"
         };
         for (String message : messages) {
             try {
