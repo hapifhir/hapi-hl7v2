@@ -354,4 +354,18 @@ public class ExtendedMinLowerLayerProtocolTest implements ReceivingApplication<M
 		assertEquals(toList(expectedBytes), toList(actualBytes));
 	}
 
+	@Test
+	public void testXmlMessageCharsetIsReadFromMsh18() {
+		assertEquals(StandardCharsets.ISO_8859_1, CharSetUtil.checkCharset(xmlWithMsh18(""), StandardCharsets.US_ASCII));
+	}
+
+	@Test
+	public void testXmlMessageCharsetIsReadFromMsh18WhenDoctypePresent() {
+		assertEquals(StandardCharsets.ISO_8859_1, CharSetUtil.checkCharset(xmlWithMsh18("<!DOCTYPE ADT_A01>"), StandardCharsets.US_ASCII));
+	}
+
+	private static String xmlWithMsh18(String theDoctype) {
+		return theDoctype + "<ADT_A01><MSH><MSH.1>|</MSH.1><MSH.2>^~\\&amp;</MSH.2><MSH.18>8859/1</MSH.18></MSH></ADT_A01>";
+	}
+
 }
