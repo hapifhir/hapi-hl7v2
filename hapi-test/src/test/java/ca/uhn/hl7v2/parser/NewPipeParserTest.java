@@ -60,6 +60,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -837,14 +838,14 @@ public class NewPipeParserTest {
                 "MSH|\r",
                 "MSH|\r\u0001\u0000\u0000|\u00FF\u00FF\u00FF\u00FF\u00FF\u00FF\u00FF"
         };
-        for (String message : messages) {
-            try {
-                parser.getVersion(message);
-                fail("Expected HL7Exception for message: " + message);
-            } catch (HL7Exception e) {
+        for (int i = 0; i < messages.length; i++) {
+            String message = messages[i];
+            collector.checkSucceeds(i, () -> {
+                HL7Exception e = assertThrows(HL7Exception.class, () -> parser.getVersion(message));
                 assertEquals(ErrorCode.REQUIRED_FIELD_MISSING.getCode(), e.getErrorCode());
                 assertTrue(e.getMessage(), e.getMessage().startsWith("Invalid or incomplete encoding characters - MSH-2 is "));
-            }
+                return null;
+            });
         }
     }
 
