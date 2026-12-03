@@ -5,6 +5,13 @@
 		<title>HAPI</title>
 	</properties>
 	<body>
+		<release version="2.6.1" date="2026-12-01">
+			<action type="fix" dev="Gary Graham">
+				The XML PreParser no longer resolves external entities or external DTDs. This
+				corrects an XXE vulnerability which was reachable over MLLP when charset detection
+				using MSH-18 was enabled.
+			</action>
+		</release>
 		<release version="2.6.0" date="2025-02-04">
 			<action type="fix" dev="Ken Stevens">
 				It is now possible to explicitly specify a socket connect timeout on newly created client
